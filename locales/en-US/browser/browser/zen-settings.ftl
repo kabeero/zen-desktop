@@ -68,6 +68,25 @@ zen-settings-window-newtab-button = Show the new tab button in the tab list
 zen-settings-window-newtab-button-top = Keep the new tab button above the tabs
 zen-settings-window-toolbar-tint = Tint pane toolbars with the page color
 zen-settings-window-toolbar-tint-description = In split view, each pane’s toolbar takes the color of its page.
+zen-settings-split-highlight-header = Split View
+zen-settings-split-highlight-width = Selected pane border
+zen-settings-split-highlight-width-description = How thick the border around the selected pane is
+zen-settings-split-highlight-width-off = No border is drawn around the selected pane
+# Variables:
+#   $width (Number) - The width of the border, in pixels
+zen-settings-split-highlight-width-value = { $width } px
+zen-settings-split-highlight-width-value-off = Off
+zen-settings-split-highlight-opacity = Border opacity
+# Variables:
+#   $opacity (Number) - The opacity of the border, in percent
+zen-settings-split-highlight-opacity-value = { $opacity }%
+zen-settings-split-highlight-color = Border color
+zen-settings-split-highlight-color-accent = Follows the accent color
+zen-settings-split-highlight-color-custom = Also used for the border of a pane being dragged
+zen-settings-split-highlight-color-reset = Use accent color
+zen-settings-split-highlight-shadow = Shadow under the selected pane
+zen-settings-split-highlight-glow = Glow around the selected pane
+zen-settings-split-highlight-glow-description = Only shown in dark mode
 zen-settings-window-backdrop-header = Window
 zen-settings-window-backdrop = Window backdrop
 zen-settings-window-backdrop-description = The material Windows draws behind { -brand-short-name }’s windows

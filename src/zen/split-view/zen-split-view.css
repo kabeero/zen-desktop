@@ -82,8 +82,16 @@
   }
 }
 
+/* The selected pane's highlight is set in Zen's settings. Its color follows
+   the accent color unless one is picked, and its opacity only fades the
+   border. The variables are set by zenThemeModifier.js. */
 #tabbrowser-tabpanels[zen-split-view="true"] > [zen-split="true"] {
-  --zen-active-split-outline-color: hsl(from var(--zen-primary-color) h s calc(l * 0.6));
+  --zen-active-split-outline-color: color-mix(
+    in srgb,
+    var(--zen-split-highlight-color, hsl(from var(--zen-primary-color) h s calc(l * 0.6)))
+      var(--zen-split-highlight-opacity, 100%),
+    transparent
+  );
 }
 
 /* A zoomed split only animates while the zoom is being toggled. Switching
@@ -102,7 +110,17 @@
 :root:not([inDOMFullscreen="true"]) #tabbrowser-tabpanels[zen-split-view="true"] .browserSidebarContainer.deck-selected {
   &:not(.zen-glance-overlay, [zen-split-dragging]) {
     :root:not([zen-no-padding="true"], [popup-window]) #tabbrowser-tabbox &[zen-split="true"] {
-      box-shadow: var(--zen-big-shadow), var(--zen-split-active-shadow);
+      --zen-split-pane-shadow: var(--zen-big-shadow);
+      --zen-split-pane-glow: var(--zen-split-active-shadow);
+      box-shadow: var(--zen-split-pane-shadow), var(--zen-split-pane-glow);
+
+      @media not -moz-pref("zen.splitView.highlight.shadow") {
+        --zen-split-pane-shadow: 0 0 transparent;
+      }
+
+      @media not -moz-pref("zen.splitView.highlight.glow") {
+        --zen-split-pane-glow: 0 0 transparent;
+      }
     }
 
     &::after {
@@ -111,7 +129,7 @@
       inset: 0;
       z-index: 2;
       pointer-events: none;
-      border: 2px solid var(--zen-active-split-outline-color);
+      border: var(--zen-split-highlight-width, 2px) solid var(--zen-active-split-outline-color);
       border-radius: inherit;
       corner-shape: inherit;
     }
@@ -271,7 +289,7 @@
 .browserSidebarContainer[zen-split-dragging] {
   z-index: 2;
   pointer-events: none;
-  border: 2px solid var(--zen-primary-color);
+  border: 2px solid var(--zen-split-highlight-color, var(--zen-primary-color));
   background: var(--zen-split-view-fake-browser-background);
   box-shadow: var(--zen-big-shadow);
 
@@ -283,7 +301,7 @@
 #zen-split-view-fake-browser {
   position: absolute;
   height: 100%;
-  border: 2px solid var(--zen-primary-color);
+  border: 2px solid var(--zen-split-highlight-color, var(--zen-primary-color));
   background: var(--zen-split-view-fake-browser-background);
   border-radius: var(--zen-native-inner-radius);
   box-shadow: var(--zen-big-shadow);

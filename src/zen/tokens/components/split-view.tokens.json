@@ -1,8 +1,13 @@
 {
   "versatile-color": {
-    "--zen-active-split-outline-color": { "external": true }
+    "--zen-active-split-outline-color": { "external": true },
+    "--zen-split-highlight-color": { "external": true }
+  },
+  "opacity": {
+    "--zen-split-highlight-opacity": { "external": true }
   },
   "size": {
+    "--zen-split-highlight-width": { "external": true },
     "--zen-split-column-gap": { "external": true, "also": ["space"] },
     "--zen-split-view-drag-image-width": { "value": "200px" },
     "--zen-split-view-drag-image-height": { "value": "250px" }

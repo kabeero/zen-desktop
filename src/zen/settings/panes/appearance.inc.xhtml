@@ -44,6 +44,45 @@
               </html:div>
             </html:div>
           </html:div>
+          <html:div id="zen-settings-split-highlight-group" class="zen-settings-group">
+            <html:h2 data-l10n-id="zen-settings-split-highlight-header"/>
+            <html:div class="zen-settings-card">
+              <html:div class="zen-settings-row zen-settings-slider-row">
+                <html:div class="zen-settings-row-text">
+                  <html:label id="zen-settings-split-highlight-width-label" for="zen-settings-split-highlight-width" data-l10n-id="zen-settings-split-highlight-width"/>
+                  <html:span id="zen-settings-split-highlight-width-description" class="zen-settings-row-description" data-l10n-id="zen-settings-split-highlight-width-description"/>
+                </html:div>
+                <html:input id="zen-settings-split-highlight-width" type="range" min="0" max="6" step="1" aria-describedby="zen-settings-split-highlight-width-description"/>
+                <html:output id="zen-settings-split-highlight-width-value" class="zen-settings-slider-value" for="zen-settings-split-highlight-width"/>
+              </html:div>
+              <html:div class="zen-settings-row zen-settings-slider-row" data-needs-split-border="">
+                <html:div class="zen-settings-row-text">
+                  <html:label for="zen-settings-split-highlight-opacity" data-l10n-id="zen-settings-split-highlight-opacity"/>
+                </html:div>
+                <html:input id="zen-settings-split-highlight-opacity" type="range" min="10" max="100" step="5"/>
+                <html:output id="zen-settings-split-highlight-opacity-value" class="zen-settings-slider-value" for="zen-settings-split-highlight-opacity"/>
+              </html:div>
+              <html:div class="zen-settings-row" data-needs-split-border="">
+                <html:div class="zen-settings-row-text">
+                  <html:label for="zen-settings-split-highlight-color" data-l10n-id="zen-settings-split-highlight-color"/>
+                  <html:span id="zen-settings-split-highlight-color-description" class="zen-settings-row-description"/>
+                </html:div>
+                <html:button id="zen-settings-split-highlight-color-reset" class="zen-settings-button" data-l10n-id="zen-settings-split-highlight-color-reset"/>
+                <html:input id="zen-settings-split-highlight-color" class="zen-settings-color" type="color" aria-describedby="zen-settings-split-highlight-color-description"/>
+              </html:div>
+              <html:div class="zen-settings-row zen-settings-toggle-row">
+                <html:span class="zen-settings-row-text" data-l10n-id="zen-settings-split-highlight-shadow"/>
+                <html:moz-toggle class="zen-settings-toggle" data-pref="zen.splitView.highlight.shadow"/>
+              </html:div>
+              <html:div class="zen-settings-row zen-settings-toggle-row">
+                <html:span class="zen-settings-row-text">
+                  <html:span data-l10n-id="zen-settings-split-highlight-glow"/>
+                  <html:span class="zen-settings-row-description" data-l10n-id="zen-settings-split-highlight-glow-description"/>
+                </html:span>
+                <html:moz-toggle class="zen-settings-toggle" data-pref="zen.splitView.highlight.glow"/>
+              </html:div>
+            </html:div>
+          </html:div>
 #ifdef XP_WIN
           <html:div id="zen-settings-backdrop-group" class="zen-settings-group">
             <html:h2 data-l10n-id="zen-settings-window-backdrop-header"/>
