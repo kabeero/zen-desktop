@@ -30,8 +30,12 @@
     "zen.theme.accent-color",
     "zen.theme.border-radius",
     "zen.theme.content-element-separation",
+    "zen.splitView.highlight.width",
+    "zen.splitView.highlight.opacity",
+    "zen.splitView.highlight.color",
   ];
   const kZenMaxElementSeparation = 12;
+  const kZenMaxSplitHighlightWidth = 6;
 
   /**
    * ZenThemeModifier controls the application of theme data to the browser,
@@ -107,6 +111,40 @@
       this.updateAccentColor();
       this.updateBorderRadius();
       this.updateElementSeparation();
+      this.updateSplitHighlight();
+    },
+
+    /**
+     * Update how the selected split view pane is highlighted. A color the
+     * pref holds that CSS can't read is ignored, so the highlight falls back
+     * to following the accent color instead of disappearing.
+     */
+    updateSplitHighlight() {
+      const style = document.documentElement.style;
+      const width = Services.prefs.getIntPref(
+        "zen.splitView.highlight.width",
+        2
+      );
+      style.setProperty(
+        "--zen-split-highlight-width",
+        Math.min(Math.max(width, 0), kZenMaxSplitHighlightWidth) + "px"
+      );
+      const opacity = Services.prefs.getIntPref(
+        "zen.splitView.highlight.opacity",
+        100
+      );
+      style.setProperty(
+        "--zen-split-highlight-opacity",
+        Math.min(Math.max(opacity, 0), 100) + "%"
+      );
+      const color = Services.prefs
+        .getStringPref("zen.splitView.highlight.color", "")
+        .trim();
+      if (color && CSS.supports("color", color)) {
+        style.setProperty("--zen-split-highlight-color", color);
+      } else {
+        style.removeProperty("--zen-split-highlight-color");
+      }
     },
 
     updateBorderRadius() {

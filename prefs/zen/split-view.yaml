@@ -25,3 +25,26 @@
 
 - name: zen.splitView.link-activation-method
   value: "alt"
+
+# ==== Mark: selected pane appearance ====
+
+# Width in px of the border around the selected pane, from 0 (no border) to 6
+- name: zen.splitView.highlight.width
+  value: 2
+
+# Opacity in percent of the border around the selected pane
+- name: zen.splitView.highlight.opacity
+  value: 100
+
+# Color of the border around the selected pane and around a pane being
+# dragged. Empty follows the accent color.
+- name: zen.splitView.highlight.color
+  value: ""
+
+# Drop shadow under the selected pane
+- name: zen.splitView.highlight.shadow
+  value: true
+
+# Glow around the selected pane, only drawn in dark mode
+- name: zen.splitView.highlight.glow
+  value: true

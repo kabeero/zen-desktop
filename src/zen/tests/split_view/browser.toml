@@ -16,6 +16,8 @@ support-files = [
 
 ["browser_pane_eject.js"]
 
+["browser_pane_highlight.js"]
+
 ["browser_pane_move.js"]
 
 ["browser_pane_rearrange.js"]
