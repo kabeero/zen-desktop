@@ -36,6 +36,11 @@ on:
         required: false
         default: true
         type: boolean
+      use_candidate:
+        description: "Use Firefox candidate version from surfer.json when set (required for dev-based branches on release channel)"
+        required: false
+        default: true
+        type: boolean
 
 permissions:
   contents: write
@@ -93,6 +98,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SCCACHE_GHA_ENABLED: ${{ inputs.use_sccache && 'true' || 'false' }}
+      SURFER_FORCE_CANDIDATE: ${{ inputs.use_candidate && '1' || '' }}
       CARGO_TERM_COLOR: always
       CARGO_INCREMENTAL: 0
 
@@ -231,6 +237,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SCCACHE_GHA_ENABLED: ${{ inputs.use_sccache && 'true' || 'false' }}
+      SURFER_FORCE_CANDIDATE: ${{ inputs.use_candidate && '1' || '' }}
       CARGO_TERM_COLOR: always
       CARGO_INCREMENTAL: 0
 
