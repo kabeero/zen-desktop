@@ -230,9 +230,42 @@ jobs:
           name: zen.linux-x86_64.tar.xz
           path: ./zen.linux-x86_64.tar.xz
 
+  # Mozilla's bootstrap downloads the macOS SDK from an Apple URL that now
+  # returns 403, so fetch the SDK ourselves on a macOS runner (it needs
+  # pkgutil) and hand it to the Linux cross-compile job.
+  fetch-macos-sdk:
+    name: Fetch macOS SDK
+    if: ${{ inputs.build_macos }}
+    runs-on: macos-26
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: macOS SDK cache
+        id: cache-mac-sdk
+        uses: actions/cache@v4
+        with:
+          path: ~/mac-sdk/MacOSX.sdk.tar.gz
+          key: mac-sdk-${{ hashFiles('scripts/fetch_macos_sdk.py') }}
+
+      - name: Fetch macOS SDK
+        if: steps.cache-mac-sdk.outputs.cache-hit != 'true'
+        run: |
+          set -ex
+          python3 scripts/fetch_macos_sdk.py ~/mac-sdk/MacOSX.sdk
+          COPYFILE_DISABLE=1 tar --no-xattrs -czf ~/mac-sdk/MacOSX.sdk.tar.gz -C ~/mac-sdk MacOSX.sdk
+
+      - name: Upload macOS SDK
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-sdk
+          path: ~/mac-sdk/MacOSX.sdk.tar.gz
+          overwrite: true
+          retention-days: 1
+
   build-macos-aarch64:
     name: Cross-compile macOS aarch64 (${{ inputs.release_channel }})
-    needs: prepare-metadata
+    needs: [prepare-metadata, fetch-macos-sdk]
     if: ${{ inputs.build_macos }}
     runs-on: ubuntu-latest
     env:
@@ -318,6 +351,22 @@ jobs:
           ./mach artifact toolchain --from-build linux64-cctools-port linux64-libdmg linux64-hfsplus
           mv cctools dmg hfsplus ~/mac-cross/
           ls ~/mac-cross/cctools/bin/aarch64-apple-darwin-ld ~/mac-cross/dmg/dmg ~/mac-cross/hfsplus/newfs_hfs
+
+      - name: Download macOS SDK
+        uses: actions/download-artifact@v4
+        with:
+          name: macos-sdk
+          path: ~/mac-sdk
+
+      - name: Unpack macOS SDK
+        run: |
+          set -ex
+          tar -xzf ~/mac-sdk/MacOSX.sdk.tar.gz -C ~/mac-sdk
+          rm ~/mac-sdk/MacOSX.sdk.tar.gz
+          # configs/macos/mozconfig looks for ~/mac-sdk/MacOSX<version>.sdk
+          SDK_VERSION="$(jq -r .Version ~/mac-sdk/MacOSX.sdk/SDKSettings.json)"
+          mv ~/mac-sdk/MacOSX.sdk ~/mac-sdk/"MacOSX${SDK_VERSION}.sdk"
+          ls -d ~/mac-sdk/MacOSX[0-9]*.sdk
 
       - name: Setup Rust toolchain
         run: |
