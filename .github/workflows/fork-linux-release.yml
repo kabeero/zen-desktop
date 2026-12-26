@@ -236,7 +236,7 @@ jobs:
   fetch-macos-sdk:
     name: Fetch macOS SDK
     if: ${{ inputs.build_macos }}
-    runs-on: macos-26
+    runs-on: macos-15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -431,7 +431,7 @@ jobs:
     name: Ad-hoc sign & pack macOS DMG
     needs: [prepare-metadata, build-macos-aarch64]
     if: ${{ inputs.build_macos }}
-    runs-on: macos-latest
+    runs-on: macos-15
     steps:
       - name: Download raw macOS DMG
         uses: actions/download-artifact@v4
