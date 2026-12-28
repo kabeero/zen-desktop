@@ -16,6 +16,11 @@ on:
         required: false
         default: ""
         type: string
+      release_tag:
+        description: "Optional GitHub release tag override for the release channel (e.g. 1.28b-mkgz.20261228). Only changes the tag; the version shown in the app still comes from version_tag / surfer.json."
+        required: false
+        default: ""
+        type: string
       build_linux:
         description: "Build Linux x86_64 tarball"
         required: false
@@ -64,6 +69,7 @@ jobs:
         env:
           RELEASE_CHANNEL: ${{ inputs.release_channel }}
           VERSION_TAG: ${{ inputs.version_tag }}
+          RELEASE_TAG_OVERRIDE: ${{ inputs.release_tag }}
         run: |
           if [[ -n "$VERSION_TAG" ]]; then
             DISPLAY_VERSION="$VERSION_TAG"
@@ -80,8 +86,8 @@ jobs:
             RELEASE_NAME="Twilight build - ${DISPLAY_VERSION} (${BUILD_DATE} at ${BUILD_TIME})"
             IS_PRERELEASE="true"
           else
-            RELEASE_TAG="$DISPLAY_VERSION"
-            RELEASE_NAME="Release build - ${DISPLAY_VERSION} (${BUILD_DATE})"
+            RELEASE_TAG="${RELEASE_TAG_OVERRIDE:-$DISPLAY_VERSION}"
+            RELEASE_NAME="Release build - ${RELEASE_TAG} (${BUILD_DATE})"
             IS_PRERELEASE="false"
           fi
 
